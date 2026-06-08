@@ -71,11 +71,11 @@ in any modern web browser.
 
 ### Game Interface
 
-![Game Interface](Image/Screenshot%202026-06-06%20200901.png)
+![Game Interface](Image/game-interface.png)
 
 ### Correct Guess
 
-![Correct Guess](Image/Screenshot%202026-06-06%20201015.png)
+![Correct Guess](Image/correct-guess.png)
 
 ## 🔮 Future Enhancements
 
