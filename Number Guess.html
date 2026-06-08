@@ -1,0 +1,106 @@
+<html>
+  <head>
+    <title>Number Guessing Game</title>
+    <style>
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        height: 100vh;
+        background: linear-gradient(135deg, #1d2671, #c33764);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .game {
+        width: 350px;
+        padding: 25px;
+        text-align: center;
+        border-radius: 10px;
+        background: white;
+      }
+      h1 {
+        margin-bottom: 10px;
+      }
+      p {
+        margin-bottom: 10px;
+      }
+      input {
+        width: 80%;
+        padding: 10px;
+        font-size: 20px;
+        border-radius: 10px;
+        border: 1px solid gray;
+      }
+      button {
+        margin-top: 10px;
+        padding: 10px 15px;
+        font-size: 20px;
+        background: blue;
+        cursor: pointer;
+        border-radius: 10px;
+        color: white;
+      }
+      button:hover {
+        background: lightseagreen;
+      }
+      #message {
+        margin-top: 10px;
+        font-size: 20px;
+        font-weight: bold;
+      }
+      #attempts {
+        margin-top: 10px;
+        color: grey;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="game">
+      <h1>Number Guessing Game</h1>
+      <p>Guess a Number Between 1 and 100</p>
+      <input type="text" id="guessInput" placeholder="Enter The Number" />
+      <br />
+      <button onclick="checkGuess()">Guess</button>
+      <div id="message"></div>
+      <div id="attempts">Attempts:0</div>
+    </div>
+    <script>
+      let randomNumber = Math.floor(Math.random() * 100) + 1;
+      let totalAttempts = 0;
+      let gameOver = false;
+      function checkGuess() {
+        let inputBox = document.getElementById("guessInput");
+        let userGuess = Number(inputBox.value);
+        let message = document.getElementById("message");
+        if (gameOver) {
+          alert("You already guessed the correct number!");
+          inputBox.value = "";
+          return;
+        }
+        if (inputBox.value == "") {
+          alert("Please Enter a Number");
+          return;
+        }
+        if (userGuess < 1 || userGuess > 100) {
+          alert("Please enter a valid number between 1 and 100");
+          inputBox.value = "";
+          return;
+        }
+        totalAttempts++;
+        document.getElementById("attempts").innerHTML =
+          `Attempts:${totalAttempts}`;
+        if (userGuess == randomNumber) {
+          message.innerText = "correct Guess!";
+          message.style.color = "green";
+          gameOver = true;
+        } else if (userGuess > randomNumber) {
+          message.innerText = "Too High!";
+          message.style.color = "red";
+        } else {
+          message.innerHTML = "Too Low!";
+          message.style.color = "orange";
+        }
+        inputBox.value = "";
+      }
+    </script>
+  </body>
+</html>
